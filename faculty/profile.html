@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty · Profile · Smart College Workload Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/faculty/profile.css">
+</head>
+<body>
+<div class="app active">
+  <div class="sidebar">
+    <div class="brand">SCWMP<span>Faculty Console</span></div>
+    <a class="nav-btn" href="dashboard.html">My Tasks</a>
+    <a class="nav-btn" href="availability.html">Availability</a>
+    <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
+    <a class="nav-btn active" href="profile.html">Profile</a>
+    <a class="nav-btn" href="reassignment.html">Request Reassignment</a>
+    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+  </div>
+  <div class="main">
+    <div class="main-head"><div><h2>Profile</h2><div class="desc">Your personal and contact details.</div></div></div>
+
+    <!-- PROFILE DETAILS -->
+    <div class="card">
+      <div class="form-grid">
+        <div><label>Full name</label><input type="text" id="profile-name" value="Dr. Ananya Rao"></div>
+        <div><label>Email</label><input type="text" id="profile-email" value="ananya.rao@college.edu"></div>
+        <div><label>Department</label><input type="text" value="MCA"></div>
+        <div><label>Designation</label><input type="text" value="Assistant Professor"></div>
+        <div><label>Phone number</label><input type="text" id="profile-phone" placeholder="+91 90000 00000"></div>
+      </div>
+      <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+    </div>
+
+    <!-- CHANGE PASSWORD -->
+    <div class="card">
+      <h3>Change password</h3>
+      <label>Current password</label>
+      <input type="password" id="current-password" placeholder="••••••••">
+      <label>New password</label>
+      <input type="password" id="new-password" placeholder="••••••••">
+      <label>Confirm new password</label>
+      <input type="password" id="confirm-password" placeholder="••••••••">
+      <button class="btn-primary" onclick="updatePassword()">Update Password</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/faculty/profile.js"></script>
+<script>
+  // ---------- SAVE PROFILE ----------
+  function saveProfile() {
+    var name = document.getElementById('profile-name').value.trim();
+    var email = document.getElementById('profile-email').value.trim();
+    var phone = document.getElementById('profile-phone').value.trim();
+
+    if (name === '') {
+      alert('Please enter your full name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+    // phone is optional, but if filled it must have at least 10 digits
+    if (phone !== '' && phone.replace(/\D/g, '').length < 10) {
+      alert('Please enter a valid phone number (at least 10 digits).');
+      return;
+    }
+
+    alert('Profile saved successfully!');
+  }
+
+  // ---------- UPDATE PASSWORD ----------
+  // 8+ characters, at least one number, at least one special character
+  var pwPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>_\-]).{8,}$/;
+
+  function updatePassword() {
+    var current = document.getElementById('current-password').value;
+    var newPw = document.getElementById('new-password').value;
+    var confirmPw = document.getElementById('confirm-password').value;
+
+    if (current === '') {
+      alert('Please enter your current password.');
+      return;
+    }
+    if (!pwPattern.test(newPw)) {
+      alert('Password must be at least 8 characters and include a number and a special character.');
+      return;
+    }
+    if (newPw !== confirmPw) {
+      alert('Passwords do not match.');
+      return;
+    }
+
+    alert('Password updated successfully!');
+    document.getElementById('current-password').value = '';
+    document.getElementById('new-password').value = '';
+    document.getElementById('confirm-password').value = '';
+  }
+</script>
+</body>
+</html>

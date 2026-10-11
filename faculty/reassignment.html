@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty · Request Reassignment · Smart College Workload Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/faculty/reassignment.css">
+</head>
+<body>
+<div class="app active">
+  <div class="sidebar">
+    <div class="brand">SCWMP<span>Faculty Console</span></div>
+    <a class="nav-btn" href="dashboard.html">My Tasks</a>
+    <a class="nav-btn" href="availability.html">Availability</a>
+    <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
+    <a class="nav-btn" href="profile.html">Profile</a>
+    <a class="nav-btn active" href="reassignment.html">Request Reassignment</a>
+    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+  </div>
+  <div class="main">
+    <div class="main-head"><div><h2>Request Reassignment</h2><div class="desc">Goes to your HOD for review — task stays yours until they approve.</div></div></div>
+    <div class="card">
+      <label>Select task</label>
+      <select id="reassign-task">
+        <option>NAAC Documentation — 6h</option>
+        <option>Question Paper – DBMS — 4h</option>
+      </select>
+      <label>Reason</label>
+      <textarea id="reassign-reason" placeholder="e.g. Overlaps with exam duty already assigned this week."></textarea>
+      <button class="btn-primary" onclick="submitReassignment()">Submit request</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/faculty/reassignment.js"></script>
+<script>
+  // ---------- SUBMIT REASSIGNMENT REQUEST ----------
+  function submitReassignment() {
+    var reason = document.getElementById('reassign-reason').value.trim();
+
+    if (reason === '') {
+      alert('Please enter a reason for the reassignment request.');
+      return;
+    }
+    if (reason.length < 10) {
+      alert('Please give a little more detail (at least 10 characters).');
+      return;
+    }
+
+    alert('Reassignment request sent to HOD successfully!');
+    document.getElementById('reassign-task').selectedIndex = 0;
+    document.getElementById('reassign-reason').value = '';
+  }
+</script>
+</body>
+</html>

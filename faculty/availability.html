@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty · Availability · Smart College Workload Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/faculty/availability.css">
+</head>
+<body>
+<div class="app active">
+  <div class="sidebar">
+    <div class="brand">SCWMP<span>Faculty Console</span></div>
+    <a class="nav-btn" href="dashboard.html">My Tasks</a>
+    <a class="nav-btn active" href="availability.html">Availability</a>
+    <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
+    <a class="nav-btn" href="profile.html">Profile</a>
+    <a class="nav-btn" href="reassignment.html">Request Reassignment</a>
+    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+  </div>
+  <div class="main">
+    <div class="main-head"><div><h2>Availability</h2><div class="desc">This is what the assignment engine reads before suggesting you for new tasks.</div></div></div>
+
+    <!-- WEEKLY HOURS -->
+    <div class="card">
+      <h3>Weekly hours</h3>
+      <div class="form-grid">
+        <div><label>Weekly available hours</label><input type="number" id="weekly-hours" value="20"></div>
+        <div><label>Preferred task type</label><select id="task-type"><option>No preference</option><option>Academic</option><option>Administrative</option><option>Evaluation</option></select></div>
+      </div>
+      <label>Unavailable on</label>
+      <select id="unavailable-day" style="margin-bottom:18px;"><option>None</option><option>Mon</option><option>Wed</option><option>Fri</option></select>
+      <button class="btn-primary" onclick="saveAvailability()">Save availability</button>
+    </div>
+
+    <!-- CURRENT LOAD -->
+    <div class="card">
+      <h3>Your current load</h3>
+      <div class="load-row" style="border:none;padding:0;">
+        <div class="load-blocks" id="my-load"></div>
+        <div class="load-num">16h / 20h</div>
+      </div>
+    </div>
+
+    <!-- APPLY LEAVE -->
+    <div class="card">
+      <h3>Apply leave</h3>
+      <div class="form-grid">
+        <div><label>From</label><input type="date" id="leave-from"></div>
+        <div><label>To</label><input type="date" id="leave-to"></div>
+        <div style="grid-column:1/-1;"><label>Leave type</label><select id="leave-type"><option>Casual</option><option>Medical</option><option>On Duty</option></select></div>
+      </div>
+      <label>Reason</label>
+      <textarea id="leave-reason" placeholder="Brief reason for the leave..."></textarea>
+      <button class="btn-primary" onclick="submitLeave()">Submit leave request</button>
+    </div>
+
+    <!-- LEAVE HISTORY -->
+    <div class="card">
+      <h3>Leave history</h3>
+      <table>
+        <tr><th>Dates</th><th>Type</th><th>Status</th></tr>
+        <tr><td class="mono">12 Aug – 13 Aug</td><td>Medical</td><td><span class="pill done">Approved</span></td></tr>
+        <tr><td class="mono">2 Sep – 2 Sep</td><td>Casual</td><td><span class="pill pending">Pending</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="../js/faculty/availability.js"></script>
+<script>
+  // ---------- SAVE AVAILABILITY ----------
+  function saveAvailability() {
+    var hours = document.getElementById('weekly-hours').value;
+
+    if (hours === '' || Number(hours) < 1 || Number(hours) > 60) {
+      alert('Please enter weekly available hours between 1 and 60.');
+      return;
+    }
+
+    alert('Availability saved successfully!');
+  }
+
+  // ---------- SUBMIT LEAVE REQUEST ----------
+  function submitLeave() {
+    var from = document.getElementById('leave-from').value;
+    var to = document.getElementById('leave-to').value;
+    var reason = document.getElementById('leave-reason').value.trim();
+
+    if (from === '' || to === '') {
+      alert('Please select both the From and To dates.');
+      return;
+    }
+    if (to < from) {
+      alert('The To date cannot be before the From date.');
+      return;
+    }
+    if (reason === '') {
+      alert('Please enter a reason for the leave.');
+      return;
+    }
+
+    alert('Leave request submitted successfully!');
+    document.getElementById('leave-from').value = '';
+    document.getElementById('leave-to').value = '';
+    document.getElementById('leave-type').selectedIndex = 0;
+    document.getElementById('leave-reason').value = '';
+  }
+</script>
+</body>
+</html>

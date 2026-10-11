@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in · Smart College Workload Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<div id="login" style="display:block;">
+  <div class="login-shell">
+    <div class="login-brand">
+      <div class="eyebrow" style="color:#8FD9C8;">MCA Department</div>
+      <h1>Smart College<br>Workload Portal</h1>
+      <p class="sub">Fair task distribution and real workload visibility, in one place for the HOD and faculty.</p>
+      <div class="brand-blocks" id="brand-blocks"></div>
+      <ul class="brand-points">
+        <li>Workload-aware task suggestions</li>
+        <li>Live capacity &amp; leave tracking</li>
+        <li>One console each for HOD and faculty</li>
+      </ul>
+    </div>
+    <div class="login-formside">
+      <div style="width:100%;max-width:360px;">
+        <a class="btn-ghost" style="display:inline-block;margin-bottom:16px;" href="index.html">← Back to home</a>
+        <div class="login-card">
+
+          <!-- SIGN IN SECTION -->
+          <div id="signin-section">
+            <h2>Sign in</h2>
+            <p class="login-sub">Choose your role to continue</p>
+            <div class="role-toggle">
+              <button type="button" class="role-opt active" id="role-hod-btn" onclick="selectRole('hod')">HOD</button>
+              <button type="button" class="role-opt" id="role-faculty-btn" onclick="selectRole('faculty')">Faculty</button>
+            </div>
+            <label>College email</label>
+            <input type="email" placeholder="Enter your college email">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••">
+            <div class="field-error" id="pw-error">Password must be at least 8 characters and include a number and a special character.</div>
+            <button class="enter-btn" style="width:100%;justify-content:center;margin-top:4px;" onclick="doLogin()">Sign in →</button>
+            <div class="forgot-password">
+              <a href="#" onclick="showForgotPassword(event)">Forgot Password?</a>
+            </div>
+          </div>
+
+          <!-- FORGOT PASSWORD SECTION -->
+          <div id="forgot-password-section" style="display:none;">
+            <h2>Forgot Password?</h2>
+            <p class="login-sub">Enter your registered college email to reset your password.</p>
+            <label>College email</label>
+            <input type="email" id="reset-email" placeholder="Enter your college email">
+            <button class="enter-btn" style="width:100%;justify-content:center;margin-top:12px;" onclick="continueReset()">Continue →</button>
+            <div class="forgot-password">
+              <a href="#" onclick="backToLogin(event)">← Back to Sign in</a>
+            </div>
+          </div>
+
+          <!-- CREATE NEW PASSWORD SECTION -->
+          <div id="create-password-section" style="display:none;">
+            <h2>Create New Password</h2>
+            <p class="login-sub">Create a new password for your account.</p>
+            <label>New password</label>
+            <input type="password" id="new-password" placeholder="Enter new password">
+            <label>Confirm password</label>
+            <input type="password" id="confirm-password" placeholder="Confirm new password">
+            <button class="enter-btn" style="width:100%;justify-content:center;margin-top:12px;" onclick="updatePassword()">Update Password →</button>
+            <div class="forgot-password">
+              <a href="#" onclick="backToLogin(event)">← Back to Sign in</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

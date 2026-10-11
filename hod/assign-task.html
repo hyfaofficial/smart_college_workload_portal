@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOD · Assign Task · Smart College Workload Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/hod/assign-task.css">
+</head>
+<body>
+<div class="app active">
+  <div class="sidebar">
+    <div class="brand">SCWMP<span>HOD Console</span></div>
+    <a class="nav-btn" href="dashboard.html">Overview</a>
+    <a class="nav-btn" href="faculty-management.html">Faculty Management</a>
+    <a class="nav-btn active" href="assign-task.html">Assign Task</a>
+    <a class="nav-btn" href="workload.html">Workload Monitor</a>
+    <a class="nav-btn" href="leave-availability.html">Leave &amp; Availability</a>
+    <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge" class="nav-badge"></span></a>
+    <a class="nav-btn" href="reports.html">Reports</a>
+    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+  </div>
+  <div class="main">
+    <div class="main-head"><div><h2>Assign a Task</h2><div class="desc">The portal ranks faculty by current load so you're not choosing blind.</div></div></div>
+    <div class="card">
+      <div class="form-grid">
+        <div style="grid-column:1/-1;"><label>Task title</label><input type="text" placeholder="e.g. Set Question Paper – DBMS Lab"></div>
+        <div><label>Estimated hours</label><input type="number" placeholder="4"></div>
+        <div><label>Deadline</label><input type="date"></div>
+      </div>
+      <label>Description</label>
+      <textarea placeholder="What does the faculty member need to know — scope, reference material, expected output..."></textarea>
+      <label>Attachment (optional)</label>
+      <input type="file">
+      <button class="btn-primary" onclick="document.getElementById('suggest-out').style.display='block'">Get suggested faculty</button>
+
+      <div class="suggest-list" id="suggest-out" style="display:none">
+        <div class="empty-note">Ranked by lowest current load + matching availability for this window.</div>
+        <div class="suggest-item"><div><span class="rank">#1</span><b>Dr. Meera Nair</b> <span class="mono" style="color:var(--ink-soft);font-size:12px;">— 10h / 20h assigned</span></div><button class="btn-primary" style="padding:6px 14px;font-size:12.5px;">Assign</button></div>
+        <div class="suggest-item"><div><span class="rank">#2</span><b>Dr. Ananya Rao</b> <span class="mono" style="color:var(--ink-soft);font-size:12px;">— 16h / 20h assigned</span></div><button class="btn-ghost">Assign</button></div>
+        <div class="suggest-item"><div><span class="rank">#3</span><b>Prof. Arjun Desai</b> <span class="mono" style="color:var(--ink-soft);font-size:12px;">— 18h / 20h assigned</span></div><button class="btn-ghost">Assign</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../js/hod/assign-task.js"></script>
+</body>
+</html>
