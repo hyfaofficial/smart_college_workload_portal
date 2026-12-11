@@ -18,7 +18,27 @@ db.run(`
         email TEXT NOT NULL UNIQUE,
         password TEXT NOT NULL,
         role TEXT NOT NULL,
+        plain_password TEXT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+`);
+
+// Ensure plain_password column exists if table was already created
+db.all("PRAGMA table_info(users)", (err, cols) => {
+    if (!err && cols && !cols.some(c => c.name === "plain_password")) {
+        db.run("ALTER TABLE users ADD COLUMN plain_password TEXT");
+    }
+});
+
+// HODS TABLE (Links an HOD user to their department)
+db.run(`
+    CREATE TABLE IF NOT EXISTS hods (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL UNIQUE,
+        name TEXT NOT NULL,
+        department TEXT NOT NULL,
+        phone TEXT,
+        FOREIGN KEY (user_id) REFERENCES users(id)
     )
 `);
 

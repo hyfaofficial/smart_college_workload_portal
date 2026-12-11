@@ -19,7 +19,9 @@
     <a class="nav-btn" href="leave-availability.html">Leave &amp; Availability</a>
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge" class="nav-badge"></span></a>
     <a class="nav-btn" href="reports.html">Reports</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
     <div class="main-head"><div><h2>Faculty Management</h2><div class="desc">Manage faculty accounts, roles, and access in one place.</div></div></div>
@@ -27,12 +29,13 @@
       <div class="feature-card"><div class="feature-num">01</div><h3>Add Faculty</h3><p>Create a profile for a new faculty member joining the department.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-add.html">Open →</a></div>
       <div class="feature-card"><div class="feature-num">02</div><h3>Remove Faculty</h3><p>Deactivate a faculty member's account when they leave.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-remove.html">Open →</a></div>
       <div class="feature-card"><div class="feature-num">03</div><h3>Edit Faculty</h3><p>Update a faculty member's department, designation, or weekly hours.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-edit.html">Open →</a></div>
-      <div class="feature-card"><div class="feature-num">04</div><h3>Create User Account</h3><p>Set up portal login credentials for a faculty member.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-create-account.html">Open →</a></div>
-      <div class="feature-card"><div class="feature-num">05</div><h3>Reset Password</h3><p>Issue a password reset for a faculty member who's locked out.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-reset-password.html">Open →</a></div>
-      <div class="feature-card"><div class="feature-num">06</div><h3>Manage Role / Permission</h3><p>Control what each faculty member can see and do in the portal.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-roles.html">Open →</a></div>
+      <div class="feature-card"><div class="feature-num">04</div><h3>Reset Password</h3><p>Issue a password reset for a faculty member who's locked out.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-reset-password.html">Open →</a></div>
+      <div class="feature-card"><div class="feature-num">05</div><h3>Manage Role / Permission</h3><p>Control what each faculty member can see and do in the portal.</p><a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="faculty-roles.html">Open →</a></div>
     </div>
   </div>
 </div>
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/hod/faculty-management.js"></script>
 </body>
 </html>

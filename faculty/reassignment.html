@@ -17,7 +17,9 @@
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
     <a class="nav-btn" href="profile.html">Profile</a>
     <a class="nav-btn active" href="reassignment.html">Request Reassignment</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
     <div class="main-head"><div><h2>Request Reassignment</h2><div class="desc">Goes to your HOD for review — task stays yours until they approve.</div></div></div>
@@ -29,30 +31,14 @@
       </select>
       <label>Reason</label>
       <textarea id="reassign-reason" placeholder="e.g. Overlaps with exam duty already assigned this week."></textarea>
-      <button class="btn-primary" onclick="submitReassignment()">Submit request</button>
+      <button class="btn-primary" id="reassign-btn" onclick="submitReassignment()">Submit request</button>
+      <div id="reassign-msg" style="margin-top:12px;font-weight:600;"></div>
     </div>
   </div>
 </div>
 
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/faculty/reassignment.js"></script>
-<script>
-  // ---------- SUBMIT REASSIGNMENT REQUEST ----------
-  function submitReassignment() {
-    var reason = document.getElementById('reassign-reason').value.trim();
-
-    if (reason === '') {
-      alert('Please enter a reason for the reassignment request.');
-      return;
-    }
-    if (reason.length < 10) {
-      alert('Please give a little more detail (at least 10 characters).');
-      return;
-    }
-
-    alert('Reassignment request sent to HOD successfully!');
-    document.getElementById('reassign-task').selectedIndex = 0;
-    document.getElementById('reassign-reason').value = '';
-  }
-</script>
 </body>
 </html>

@@ -17,25 +17,31 @@
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
     <a class="nav-btn" href="profile.html">Profile</a>
     <a class="nav-btn" href="reassignment.html">Request Reassignment</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
-    <div class="main-head"><div><h2>My Tasks</h2><div class="desc">Signed in as Dr. Ananya Rao · MCA</div></div></div>
+    <div class="main-head"><div><h2>My Tasks</h2><div class="desc" id="fac-user-desc">Signed in as Faculty</div></div></div>
     <div class="stat-row">
-      <div class="stat"><div class="num">16h</div><div class="lbl">Assigned this week</div></div>
-      <div class="stat"><div class="num">4h</div><div class="lbl">Remaining capacity</div></div>
-      <div class="stat"><div class="num">3</div><div class="lbl">Open tasks</div></div>
+      <div class="stat"><div class="num" id="fac-assigned-hours">0h</div><div class="lbl">Assigned this week</div></div>
+      <div class="stat"><div class="num" id="fac-remaining-capacity">20h</div><div class="lbl">Remaining capacity</div></div>
+      <div class="stat"><div class="num" id="fac-open-tasks">0</div><div class="lbl">Open tasks</div></div>
     </div>
     <div class="card">
       <table>
-        <tr><th>Task</th><th>Hours</th><th>Deadline</th><th>Status</th></tr>
-        <tr><td>NAAC Documentation</td><td class="mono">6h</td><td class="mono">10 Sep</td><td><select><option>Pending</option><option>In Progress</option><option>Done</option></select></td></tr>
-        <tr><td>Question Paper – DBMS</td><td class="mono">4h</td><td class="mono">2 Sep</td><td><select><option selected>In Progress</option><option>Pending</option><option>Done</option></select></td></tr>
-        <tr><td>Result Tabulation</td><td class="mono">3h</td><td class="mono">28 Aug</td><td><select><option>Done</option><option>Pending</option><option>In Progress</option></select></td></tr>
+        <thead>
+          <tr><th>Task</th><th>Hours</th><th>Deadline</th><th>Status</th></tr>
+        </thead>
+        <tbody id="faculty-tasks-body">
+          <tr><td colspan="4" style="text-align:center;padding:14px;color:#888;">Loading your tasks...</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 </div>
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/faculty/dashboard.js"></script>
 </body>
 </html>

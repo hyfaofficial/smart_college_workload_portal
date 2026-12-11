@@ -17,13 +17,17 @@
     <a class="nav-btn active" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
     <a class="nav-btn" href="profile.html">Profile</a>
     <a class="nav-btn" href="reassignment.html">Request Reassignment</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
     <div class="main-head"><div><h2>Notifications</h2><div class="desc">New assignments, leave updates, and deadline reminders.</div></div></div>
     <div class="card"><div id="notify-list-fac"></div></div>
   </div>
 </div>
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/faculty/notifications.js"></script>
 </body>
 </html>

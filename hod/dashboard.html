@@ -19,32 +19,38 @@
     <a class="nav-btn" href="leave-availability.html">Leave &amp; Availability</a>
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge" class="nav-badge"></span></a>
     <a class="nav-btn" href="reports.html">Reports</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
     <div class="main-head"><div><h2>Department Overview</h2><div class="desc">MCA Department · Even Sem 2026</div></div></div>
     <div class="stat-row">
-      <div class="stat"><div class="num">5</div><div class="lbl">Faculty members</div></div>
-      <div class="stat"><div class="num">8</div><div class="lbl">Active tasks</div></div>
-      <div class="stat"><div class="num" style="color:var(--coral)">1</div><div class="lbl">Overloaded</div></div>
-      <div class="stat"><div class="num">76%</div><div class="lbl">On-time completion</div></div>
+      <div class="stat"><div class="num" id="stat-faculty-count">0</div><div class="lbl">Faculty members</div></div>
+      <div class="stat"><div class="num" id="stat-active-tasks">0</div><div class="lbl">Active tasks</div></div>
+      <div class="stat"><div class="num" id="stat-overloaded" style="color:var(--coral)">0</div><div class="lbl">Overloaded</div></div>
+      <div class="stat"><div class="num" id="stat-completion">100%</div><div class="lbl">On-time completion</div></div>
     </div>
     <div class="card">
       <h3>Recent tasks</h3>
-      <table>
-        <tr><th>Task</th><th>Assigned to</th><th>Hours</th><th>Status</th></tr>
-        <tr><td>Invigilation – Mid Sem</td><td>Prof. Arjun Desai</td><td class="mono">3h</td><td><span class="pill progress">In Progress</span></td></tr>
-        <tr><td>Lab Manual Review</td><td>Dr. Kavya Menon</td><td class="mono">2h</td><td><span class="pill done">Done</span></td></tr>
-        <tr><td>NAAC Documentation</td><td class="mono" style="color:var(--ink-soft)">Unassigned</td><td class="mono">6h</td><td><span class="pill pending">Pending</span></td></tr>
+      <table id="recent-tasks-table">
+        <thead>
+          <tr><th>Task</th><th>Assigned to</th><th>Hours</th><th>Status</th></tr>
+        </thead>
+        <tbody id="recent-tasks-body">
+          <tr><td colspan="4" style="text-align:center;color:var(--ink-soft);padding:14px;">Loading tasks...</td></tr>
+        </tbody>
       </table>
     </div>
     <div class="card">
       <h3>Capacity alerts</h3>
-      <div id="overview-alerts"></div>
+      <div id="overview-alerts">Loading alerts...</div>
       <a class="btn-ghost" style="margin-top:12px;display:inline-block;" href="workload.html">View full workload monitor →</a>
     </div>
   </div>
 </div>
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/hod/dashboard.js"></script>
 </body>
 </html>

@@ -19,24 +19,60 @@
     <a class="nav-btn" href="leave-availability.html">Leave &amp; Availability</a>
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge" class="nav-badge"></span></a>
     <a class="nav-btn" href="reports.html">Reports</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
     <div class="crumb"><a href="faculty-management.html">Faculty Management</a> / Add Faculty</div>
     <div class="main-head"><div><h2>Add Faculty</h2><div class="desc">Create a new faculty profile for the department.</div></div></div>
     <div class="card">
       <div class="form-grid">
-        <div><label>Full name</label><input type="text" placeholder="e.g. Dr. Priya Shah"></div>
-        <div><label>Email</label><input type="text" placeholder="priya.shah@college.edu"></div>
-        <div><label>Department</label><input type="text" value="MCA"></div>
-        <div><label>Designation</label><select><option>Assistant Professor</option><option>Associate Professor</option><option>Professor</option></select></div>
-        <div><label>Weekly available hours</label><input type="number" value="20"></div>
-        <div><label>Date of joining</label><input type="date"></div>
-      </div>
-      <button class="btn-primary">Add Faculty</button>
-    </div>
+       <div>
+  <label>Full name</label>
+  <input type="text" id="faculty-name" placeholder="e.g. Dr. Priya Shah" required>
+</div>
+<div>
+  <label>Email</label>
+  <input type="email" id="faculty-email" placeholder="priya.shah@college.edu" required>
+</div>
+<div>
+  <label>Temporary Password</label>
+  <div style="position:relative;display:flex;align-items:center;">
+    <input type="password" id="faculty-password" placeholder="Create a temporary password" required minlength="8" style="width:100%;padding-right:38px;margin-bottom:0;">
+    <button type="button" onclick="togglePasswordVisibility('faculty-password', this)" style="position:absolute;right:8px;background:none;border:none;cursor:pointer;color:#555;padding:4px;display:flex;align-items:center;justify-content:center;" title="Show password">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
   </div>
 </div>
+        <div>
+  <label>Department</label>
+  <input type="text" id="faculty-department" value="MCA" required>
+</div>
+<div>
+  <label>Designation</label>
+  <select id="faculty-designation" required>
+    <option>Assistant Professor</option>
+    <option>Associate Professor</option>
+    <option>Professor</option>
+  </select>
+</div>
+<div>
+  <label>Weekly available hours</label>
+  <input type="number" id="faculty-hours" value="20" min="0" max="168" required>
+</div>
+<div>
+  <label>Date of joining</label>
+  <input type="date" id="faculty-joining-date">
+</div>
+      </div>
+<button type="button" class="btn-primary" id="add-faculty-btn">
+  Add Faculty
+</button>    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/hod/faculty-add.js"></script>
 </body>
 </html>

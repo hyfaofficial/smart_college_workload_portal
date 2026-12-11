@@ -13,20 +13,24 @@
    The --variables below are the whole color palette in one place —
    change a value here and it updates everywhere at once.
 ================================================================ */
-:root{
-    --ink:#1C2541;        /* main dark color: sidebar bg, headings, buttons */
-    --ink-soft:#5B6472;   /* muted gray text: descriptions, labels */
-    --paper:#EEF0EC;      /* page background */
-    --card:#FFFFFF;       /* white card background */
-    --line:#DCDFD8;       /* border color used everywhere */
-    --teal:#2F7A6D;       /* "good / available" status color */
-    --teal-bg:#E4F0EC;
-    --amber:#B8862E;      /* "warning / pending" status color */
-    --amber-bg:#F7EDD8;
-    --coral:#B14732;      /* "overloaded / error" status color */
-    --coral-bg:#F6E3DD;
-    --radius:10px;        /* corner rounding used on cards/buttons */
-  }
+:root {
+    --ink: #1C2541;
+    --ink-soft: #5B6472;
+    --paper: #EEF0EC;
+    --card: #FFFFFF;
+    --line: #DCDFD8;
+
+    --teal: #2F7A6D;
+    --teal-bg: #E4F0EC;
+
+    --amber: #B8862E;
+    --amber-bg: #F7EDD8;
+
+    --coral: #B14732;
+    --coral-bg: #F6E3DD;
+
+    --radius: 10px;
+}
   *{box-sizing:border-box;}
   body{margin:0;font-family:'IBM Plex Sans',sans-serif;background:var(--paper);color:var(--ink);}
   h1,h2,h3{font-family:'Fraunces',serif;margin:0;letter-spacing:-0.01em;}

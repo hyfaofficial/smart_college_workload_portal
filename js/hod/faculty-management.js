@@ -5,7 +5,17 @@
    nothing to render here. It only updates the sidebar badge below.
 ================================================================ */
 
-// Notification count badge in the sidebar — this element is present
-// on every HOD page's sidebar, kept in sync with hod/notifications.js
-document.getElementById('notify-badge').textContent = '2';
+// Notification count badge in the sidebar
+const notifyBadge = document.getElementById('notify-badge');
+if (notifyBadge) {
+  fetch(`${API_BASE_URL}/api/hod/notifications`)
+    .then(r => r.json())
+    .then(d => {
+      if (d.success && d.notifications) {
+        const count = d.notifications.filter(n => n.actionable).length;
+        notifyBadge.textContent = count > 0 ? count : '';
+      }
+    })
+    .catch(() => {});
+}
 

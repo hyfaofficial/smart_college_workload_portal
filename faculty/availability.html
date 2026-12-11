@@ -17,7 +17,9 @@
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
     <a class="nav-btn" href="profile.html">Profile</a>
     <a class="nav-btn" href="reassignment.html">Request Reassignment</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
     <div class="main-head"><div><h2>Availability</h2><div class="desc">This is what the assignment engine reads before suggesting you for new tasks.</div></div></div>
@@ -39,7 +41,7 @@
       <h3>Your current load</h3>
       <div class="load-row" style="border:none;padding:0;">
         <div class="load-blocks" id="my-load"></div>
-        <div class="load-num">16h / 20h</div>
+        <div class="load-num" id="load-num">0h / 20h</div>
       </div>
     </div>
 
@@ -53,60 +55,27 @@
       </div>
       <label>Reason</label>
       <textarea id="leave-reason" placeholder="Brief reason for the leave..."></textarea>
-      <button class="btn-primary" onclick="submitLeave()">Submit leave request</button>
+      <button class="btn-primary" id="submit-leave-btn" onclick="submitLeave()">Submit leave request</button>
+      <div id="leave-msg" style="margin-top:10px;font-weight:600;"></div>
     </div>
 
     <!-- LEAVE HISTORY -->
     <div class="card">
       <h3>Leave history</h3>
       <table>
-        <tr><th>Dates</th><th>Type</th><th>Status</th></tr>
-        <tr><td class="mono">12 Aug – 13 Aug</td><td>Medical</td><td><span class="pill done">Approved</span></td></tr>
-        <tr><td class="mono">2 Sep – 2 Sep</td><td>Casual</td><td><span class="pill pending">Pending</span></td></tr>
+        <thead>
+          <tr><th>Dates</th><th>Type &amp; Reason</th><th>Status</th></tr>
+        </thead>
+        <tbody id="leave-history-body">
+          <tr><td colspan="3" style="text-align:center;padding:12px;color:#888;">Loading leave history...</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 </div>
 
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/faculty/availability.js"></script>
-<script>
-  // ---------- SAVE AVAILABILITY ----------
-  function saveAvailability() {
-    var hours = document.getElementById('weekly-hours').value;
-
-    if (hours === '' || Number(hours) < 1 || Number(hours) > 60) {
-      alert('Please enter weekly available hours between 1 and 60.');
-      return;
-    }
-
-    alert('Availability saved successfully!');
-  }
-
-  // ---------- SUBMIT LEAVE REQUEST ----------
-  function submitLeave() {
-    var from = document.getElementById('leave-from').value;
-    var to = document.getElementById('leave-to').value;
-    var reason = document.getElementById('leave-reason').value.trim();
-
-    if (from === '' || to === '') {
-      alert('Please select both the From and To dates.');
-      return;
-    }
-    if (to < from) {
-      alert('The To date cannot be before the From date.');
-      return;
-    }
-    if (reason === '') {
-      alert('Please enter a reason for the leave.');
-      return;
-    }
-
-    alert('Leave request submitted successfully!');
-    document.getElementById('leave-from').value = '';
-    document.getElementById('leave-to').value = '';
-    document.getElementById('leave-type').selectedIndex = 0;
-    document.getElementById('leave-reason').value = '';
-  }
-</script>
 </body>
 </html>

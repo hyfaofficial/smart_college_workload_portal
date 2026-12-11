@@ -19,22 +19,26 @@
     <a class="nav-btn" href="leave-availability.html">Leave &amp; Availability</a>
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge" class="nav-badge"></span></a>
     <a class="nav-btn active" href="reports.html">Reports</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
-    <div class="main-head"><div><h2>Reports</h2><div class="desc">Summary for the current semester.</div></div><button class="btn-ghost">Export CSV</button></div>
+    <div class="main-head"><div><h2>Reports</h2><div class="desc">Summary for the current semester.</div></div><button class="btn-ghost" id="export-csv-btn">Export CSV</button></div>
     <div class="card">
       <table>
-        <tr><th>Faculty</th><th>Tasks done</th><th>Tasks pending</th><th>Avg. completion time</th></tr>
-        <tr><td>Dr. Ananya Rao</td><td class="mono">6</td><td class="mono">1</td><td class="mono">2.1 days</td></tr>
-        <tr><td>Prof. Vikram Iyer</td><td class="mono">9</td><td class="mono">3</td><td class="mono">3.4 days</td></tr>
-        <tr><td>Dr. Meera Nair</td><td class="mono">4</td><td class="mono">1</td><td class="mono">1.8 days</td></tr>
-        <tr><td>Prof. Arjun Desai</td><td class="mono">5</td><td class="mono">2</td><td class="mono">2.6 days</td></tr>
-        <tr><td>Dr. Kavya Menon</td><td class="mono">7</td><td class="mono">0</td><td class="mono">2.0 days</td></tr>
+        <thead>
+          <tr><th>Faculty</th><th>Tasks done</th><th>Tasks pending</th><th>Avg. hours per task</th></tr>
+        </thead>
+        <tbody id="reports-table-body">
+          <tr><td colspan="4" style="text-align:center;padding:14px;color:#666;">Loading report data...</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 </div>
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/hod/reports.js"></script>
 </body>
 </html>

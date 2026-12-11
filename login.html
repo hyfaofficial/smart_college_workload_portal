@@ -23,53 +23,153 @@
       </ul>
     </div>
     <div class="login-formside">
-      <div style="width:100%;max-width:360px;">
-        <a class="btn-ghost" style="display:inline-block;margin-bottom:16px;" href="index.html">← Back to home</a>
+      <div style="width:100%;max-width:390px;">
         <div class="login-card">
 
-          <!-- SIGN IN SECTION -->
-          <div id="signin-section">
-            <h2>Sign in</h2>
-            <p class="login-sub">Choose your role to continue</p>
-            <div class="role-toggle">
-              <button type="button" class="role-opt active" id="role-hod-btn" onclick="selectRole('hod')">HOD</button>
-              <button type="button" class="role-opt" id="role-faculty-btn" onclick="selectRole('faculty')">Faculty</button>
+          <!-- 1. ROLE SELECTION VIEW -->
+          <div id="role-select-section">
+            <a class="change-role-link" href="index.html">← Back to Home</a>
+            <div class="role-select-head">
+              <h2>Select Your Role</h2>
+              <div class="role-underline"></div>
             </div>
-            <label>College email</label>
-            <input type="email" placeholder="Enter your college email">
-            <label>Password</label>
-            <input type="password" id="login-password" placeholder="••••••••">
-            <div class="field-error" id="pw-error">Password must be at least 8 characters and include a number and a special character.</div>
-            <button class="enter-btn" style="width:100%;justify-content:center;margin-top:4px;" onclick="doLogin()">Sign in →</button>
-            <div class="forgot-password">
-              <a href="#" onclick="showForgotPassword(event)">Forgot Password?</a>
+
+            <div class="role-cards-container">
+              <!-- Admin Option -->
+              <div class="role-card-item" onclick="chooseRoleAndOpenLogin('admin')">
+                <div class="role-card-left">
+                  <div class="role-card-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.1c-2.5-1.07-4.52-3.15-5.46-5.75.92-.85 2.53-1.35 4.46-1.35s3.54.5 4.46 1.35c-.94 2.6-2.96 4.68-5.46 5.75z"/>
+                    </svg>
+                  </div>
+                  <div class="role-card-title">Admin</div>
+                </div>
+                <div class="role-card-arrow">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- HOD Option -->
+              <div class="role-card-item" onclick="chooseRoleAndOpenLogin('hod')">
+                <div class="role-card-left">
+                  <div class="role-card-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                  </div>
+                  <div class="role-card-title">HOD</div>
+                </div>
+                <div class="role-card-arrow">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Faculty Option -->
+              <div class="role-card-item" onclick="chooseRoleAndOpenLogin('faculty')">
+                <div class="role-card-left">
+                  <div class="role-card-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                  </div>
+                  <div class="role-card-title">Faculty</div>
+                </div>
+                <div class="role-card-arrow">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- FORGOT PASSWORD SECTION -->
+          <!-- 2. ROLE-SPECIFIC SIGN IN SECTION -->
+          <div id="signin-section" style="display:none;">
+            <a class="change-role-link" href="#" onclick="backToRoleSelection(event)">← Change Role</a>
+            <h2 id="role-signin-heading">HOD Sign in</h2>
+            <p class="login-sub">Enter your college credentials</p>
+
+            <!-- College Email with envelope icon -->
+            <div class="input-with-icon">
+              <span class="input-lead-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input type="email" id="login-email" autocomplete="off" placeholder="College email">
+            </div>
+
+            <!-- Password with lock icon & show/hide eye -->
+            <div class="input-with-icon" style="margin-bottom:6px;">
+              <span class="input-lead-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                </svg>
+              </span>
+              <input type="password" id="login-password" autocomplete="new-password" placeholder="Password">
+              <button type="button" class="input-eye-btn" onclick="togglePasswordVisibility('login-password', this)" title="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <!-- Remember email checkbox (does NOT store passwords) -->
+            <div class="remember-row">
+              <input type="checkbox" id="remember-me">
+              <label for="remember-me">Remember email</label>
+            </div>
+
+            <div class="field-error" id="pw-error" style="margin-bottom:12px;">Password must be at least 8 characters and include a number and a special character.</div>
+
+            <!-- Sign in button -->
+            <button class="btn-signin" type="button" onclick="doLogin()">Sign in</button>
+
+            <!-- Forgot password link -->
+            <div class="forgot-link-wrap">
+              <a href="#" onclick="showForgotPassword(event)">Forgot password?</a>
+            </div>
+          </div>
+
+          <!-- 3. FORGOT PASSWORD SECTION -->
           <div id="forgot-password-section" style="display:none;">
+            <a class="change-role-link" href="#" onclick="backToLogin(event)">← Back to Sign in</a>
             <h2>Forgot Password?</h2>
             <p class="login-sub">Enter your registered college email to reset your password.</p>
-            <label>College email</label>
-            <input type="email" id="reset-email" placeholder="Enter your college email">
-            <button class="enter-btn" style="width:100%;justify-content:center;margin-top:12px;" onclick="continueReset()">Continue →</button>
-            <div class="forgot-password">
-              <a href="#" onclick="backToLogin(event)">← Back to Sign in</a>
+            <div class="input-with-icon">
+              <span class="input-lead-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input type="email" id="reset-email" placeholder="Enter your college email">
             </div>
+            <button class="btn-signin" type="button" onclick="continueReset()">Continue →</button>
           </div>
 
-          <!-- CREATE NEW PASSWORD SECTION -->
+          <!-- 4. CREATE NEW PASSWORD SECTION -->
           <div id="create-password-section" style="display:none;">
+            <a class="change-role-link" href="#" onclick="backToLogin(event)">← Back to Sign in</a>
             <h2>Create New Password</h2>
             <p class="login-sub">Create a new password for your account.</p>
-            <label>New password</label>
-            <input type="password" id="new-password" placeholder="Enter new password">
-            <label>Confirm password</label>
-            <input type="password" id="confirm-password" placeholder="Confirm new password">
-            <button class="enter-btn" style="width:100%;justify-content:center;margin-top:12px;" onclick="updatePassword()">Update Password →</button>
-            <div class="forgot-password">
-              <a href="#" onclick="backToLogin(event)">← Back to Sign in</a>
+            <div class="input-with-icon">
+              <input type="password" id="new-password" placeholder="Enter new password">
+              <button type="button" class="input-eye-btn" onclick="togglePasswordVisibility('new-password', this)" title="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
+            <div class="input-with-icon">
+              <input type="password" id="confirm-password" placeholder="Confirm new password">
+              <button type="button" class="input-eye-btn" onclick="togglePasswordVisibility('confirm-password', this)" title="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <button class="btn-signin" type="button" onclick="updatePassword()">Update Password →</button>
           </div>
 
         </div>
@@ -78,6 +178,8 @@
   </div>
 </div>
 
+<script src="js/config.js"></script>
+<script src="js/auth-guard.js"></script>
 <script src="js/login.js"></script>
 </body>
 </html>

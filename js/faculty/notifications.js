@@ -1,46 +1,119 @@
 /* ================================================================
    faculty/notifications.js — Notifications
    Runs only on: faculty/notifications.html
+   Fetches real task assignment alerts and messages from SQLite DB.
 ================================================================ */
 
-const notificationsFac = [
-  {type:'info', title:'New task assigned: NAAC Documentation', meta:'6h · Due 10 Sep', unread:true},
-  {type:'leave', title:'Your leave request was approved', meta:'2 Sep · Casual leave', unread:true},
-  {type:'reassign', title:'Reassignment request under review', meta:'HOD is reviewing your request for NAAC Documentation', unread:false},
-  {type:'alert', title:'Deadline approaching', meta:'Question Paper – DBMS due in 2 days', unread:true},
-];
+let liveNotifications = [];
 
-// draws the list (read items are faded and their button is disabled)
-function renderNotifications() {
-  document.getElementById('notify-list-fac').innerHTML = notificationsFac.map((n, i) => `
-    <div class="notif-item" style="${n.unread ? '' : 'opacity:0.55;'}">
-      <div class="notif-dot ${n.type}"></div>
-      <div class="notif-body"><div class="title">${n.title}</div><div class="meta">${n.meta}</div></div>
-      <div class="notif-actions">
-        ${n.unread
-          ? `<button class="btn-ghost" onclick="markRead(${i})">Mark read</button>`
-          : `<button class="btn-ghost" disabled style="cursor:default;">Read</button>`}
-      </div>
-    </div>`).join('');
-  updateBadge();
-}
-
-// red count in the sidebar, hidden when there is nothing unread
-function updateBadge() {
-  const count = notificationsFac.filter(n => n.unread).length;
-  const badge = document.getElementById('notify-badge-fac');
-  badge.textContent = count;
-  badge.style.display = count > 0 ? 'inline-block' : 'none';
-}
-
-// runs when "Mark read" is clicked
-function markRead(index) {
-  notificationsFac[index].unread = false;
-  renderNotifications();
-
-  if (notificationsFac.filter(n => n.unread).length === 0) {
-    alert('All notifications marked as read.');
+function getActiveUser() {
+  try {
+    const data = sessionStorage.getItem('currentUser');
+    return data ? JSON.parse(data) : null;
+  } catch (e) {
+    return null;
   }
 }
 
-renderNotifications();
+async function loadNotifications() {
+  const user = getActiveUser();
+  const notifyListElem = document.getElementById('notify-list-fac');
+  const badgeElem = document.getElementById('notify-badge-fac');
+
+  if (!notifyListElem) return;
+
+  if (!user) {
+    notifyListElem.innerHTML = '<div style="color:red;padding:14px;text-align:center;">Please login to view notifications.</div>';
+    return;
+  }
+
+  notifyListElem.innerHTML = '<div style="padding:14px;color:#666;text-align:center;">Loading notifications...</div>';
+
+  const lookupId = user.user_id || user.id || user.faculty_id;
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/faculty/notifications/${lookupId}`);
+    const data = await res.json();
+
+    if (!data.success || !data.notifications || data.notifications.length === 0) {
+      notifyListElem.innerHTML = '<div class="empty-note">No notifications yet. New task assignments and leave updates from your HOD will appear here.</div>';
+      if (badgeElem) badgeElem.style.display = 'none';
+      return;
+    }
+
+    liveNotifications = data.notifications;
+    renderNotificationList();
+
+  } catch (err) {
+    console.error('Error fetching notifications:', err);
+    notifyListElem.innerHTML = '<div style="color:red;padding:14px;">Failed to load notifications. Please check if the server is running.</div>';
+  }
+}
+
+function renderNotificationList() {
+  const notifyListElem = document.getElementById('notify-list-fac');
+  const badgeElem = document.getElementById('notify-badge-fac');
+
+  if (!notifyListElem) return;
+
+  if (!liveNotifications || liveNotifications.length === 0) {
+    notifyListElem.innerHTML = '<div class="empty-note">No notifications yet.</div>';
+    if (badgeElem) badgeElem.style.display = 'none';
+    return;
+  }
+
+  notifyListElem.innerHTML = liveNotifications.map(n => {
+    const isUnread = !n.is_read;
+    const timeFormatted = n.created_at ? new Date(n.created_at).toLocaleString() : 'Recent';
+
+    return `
+      <div class="notif-item" id="notif-card-${n.id}" style="${isUnread ? '' : 'opacity:0.65;'}">
+        <div class="notif-dot info"></div>
+        <div class="notif-body">
+          <div class="title" style="font-weight:${isUnread ? '600' : 'normal'};">${n.message}</div>
+          <div class="meta" style="color:var(--ink-soft);font-size:12px;margin-top:2px;">${timeFormatted}</div>
+        </div>
+        <div class="notif-actions">
+          ${isUnread
+            ? `<button class="btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="markAsRead(${n.id})">Mark read</button>`
+            : `<button class="btn-ghost" disabled style="cursor:default;opacity:0.5;padding:4px 10px;font-size:12px;">Read</button>`}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  updateNotificationBadge();
+}
+
+function updateNotificationBadge() {
+  const badgeElem = document.getElementById('notify-badge-fac');
+  if (!badgeElem) return;
+
+  const unreadCount = liveNotifications.filter(n => !n.is_read).length;
+  badgeElem.textContent = unreadCount > 0 ? unreadCount : '';
+  badgeElem.style.display = unreadCount > 0 ? 'inline-block' : 'none';
+}
+
+async function markAsRead(notifId) {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/notifications/${notifId}/read`, {
+      method: 'PATCH'
+    });
+    const result = await res.json();
+
+    if (result.success) {
+      const item = liveNotifications.find(n => n.id === notifId);
+      if (item) item.is_read = 1;
+      renderNotificationList();
+    }
+  } catch (err) {
+    console.error('Mark read error:', err);
+  }
+}
+
+// Immediate execution + DOMContentLoaded fallback
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadNotifications);
+} else {
+  loadNotifications();
+}

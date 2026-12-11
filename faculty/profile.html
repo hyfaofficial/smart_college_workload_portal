@@ -17,7 +17,9 @@
     <a class="nav-btn" href="notifications.html">Notifications <span id="notify-badge-fac" class="nav-badge"></span></a>
     <a class="nav-btn active" href="profile.html">Profile</a>
     <a class="nav-btn" href="reassignment.html">Request Reassignment</a>
-    <div class="sidebar-foot"><a class="back-link" href="../login.html">← Switch role</a></div>
+    <div class="sidebar-foot" style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="logout-btn" onclick="logoutUser()" style="background:#1C2541; color:#FFFFFF; border:1px solid #1C2541; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; width:100%; text-align:center;">Logout</button>
+    </div>
   </div>
   <div class="main">
     <div class="main-head"><div><h2>Profile</h2><div class="desc">Your personal and contact details.</div></div></div>
@@ -25,81 +27,48 @@
     <!-- PROFILE DETAILS -->
     <div class="card">
       <div class="form-grid">
-        <div><label>Full name</label><input type="text" id="profile-name" value="Dr. Ananya Rao"></div>
-        <div><label>Email</label><input type="text" id="profile-email" value="ananya.rao@college.edu"></div>
-        <div><label>Department</label><input type="text" value="MCA"></div>
-        <div><label>Designation</label><input type="text" value="Assistant Professor"></div>
+        <div><label>Full name</label><input type="text" id="profile-name" placeholder="Full name"></div>
+        <div><label>Email</label><input type="text" id="profile-email" placeholder="Email" readonly style="background:#F7F8F6;"></div>
+        <div><label>Department</label><input type="text" id="profile-dept" readonly style="background:#F7F8F6;"></div>
+        <div><label>Designation</label><input type="text" id="profile-designation" readonly style="background:#F7F8F6;"></div>
         <div><label>Phone number</label><input type="text" id="profile-phone" placeholder="+91 90000 00000"></div>
       </div>
-      <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+      <button class="btn-primary" id="save-profile-btn" onclick="saveProfile()" style="margin-top:14px;">Save Profile</button>
+      <div id="profile-msg" style="margin-top:10px;font-weight:600;"></div>
     </div>
 
     <!-- CHANGE PASSWORD -->
     <div class="card">
       <h3>Change password</h3>
       <label>Current password</label>
-      <input type="password" id="current-password" placeholder="••••••••">
-      <label>New password</label>
-      <input type="password" id="new-password" placeholder="••••••••">
+      <div style="position:relative;display:flex;align-items:center;margin-bottom:12px;">
+        <input type="password" id="current-password" placeholder="••••••••" style="width:100%;padding-right:38px;margin-bottom:0;">
+        <button type="button" onclick="togglePasswordVisibility('current-password', this)" style="position:absolute;right:8px;background:none;border:none;cursor:pointer;color:#555;padding:4px;display:flex;align-items:center;justify-content:center;" title="Show password">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <label>New password (min 8 chars, 1 number, 1 special char)</label>
+      <div style="position:relative;display:flex;align-items:center;margin-bottom:12px;">
+        <input type="password" id="new-password" placeholder="••••••••" style="width:100%;padding-right:38px;margin-bottom:0;">
+        <button type="button" onclick="togglePasswordVisibility('new-password', this)" style="position:absolute;right:8px;background:none;border:none;cursor:pointer;color:#555;padding:4px;display:flex;align-items:center;justify-content:center;" title="Show password">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
       <label>Confirm new password</label>
-      <input type="password" id="confirm-password" placeholder="••••••••">
-      <button class="btn-primary" onclick="updatePassword()">Update Password</button>
+      <div style="position:relative;display:flex;align-items:center;margin-bottom:12px;">
+        <input type="password" id="confirm-password" placeholder="••••••••" style="width:100%;padding-right:38px;margin-bottom:0;">
+        <button type="button" onclick="togglePasswordVisibility('confirm-password', this)" style="position:absolute;right:8px;background:none;border:none;cursor:pointer;color:#555;padding:4px;display:flex;align-items:center;justify-content:center;" title="Show password">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="btn-primary" id="update-pw-btn" onclick="updatePassword()" style="margin-top:14px;">Update Password</button>
+      <div id="pw-msg" style="margin-top:10px;font-weight:600;"></div>
     </div>
   </div>
 </div>
 
+<script src="../js/config.js"></script>
+<script src="../js/auth-guard.js"></script>
 <script src="../js/faculty/profile.js"></script>
-<script>
-  // ---------- SAVE PROFILE ----------
-  function saveProfile() {
-    var name = document.getElementById('profile-name').value.trim();
-    var email = document.getElementById('profile-email').value.trim();
-    var phone = document.getElementById('profile-phone').value.trim();
-
-    if (name === '') {
-      alert('Please enter your full name.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      alert('Please enter a valid email address.');
-      return;
-    }
-    // phone is optional, but if filled it must have at least 10 digits
-    if (phone !== '' && phone.replace(/\D/g, '').length < 10) {
-      alert('Please enter a valid phone number (at least 10 digits).');
-      return;
-    }
-
-    alert('Profile saved successfully!');
-  }
-
-  // ---------- UPDATE PASSWORD ----------
-  // 8+ characters, at least one number, at least one special character
-  var pwPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>_\-]).{8,}$/;
-
-  function updatePassword() {
-    var current = document.getElementById('current-password').value;
-    var newPw = document.getElementById('new-password').value;
-    var confirmPw = document.getElementById('confirm-password').value;
-
-    if (current === '') {
-      alert('Please enter your current password.');
-      return;
-    }
-    if (!pwPattern.test(newPw)) {
-      alert('Password must be at least 8 characters and include a number and a special character.');
-      return;
-    }
-    if (newPw !== confirmPw) {
-      alert('Passwords do not match.');
-      return;
-    }
-
-    alert('Password updated successfully!');
-    document.getElementById('current-password').value = '';
-    document.getElementById('new-password').value = '';
-    document.getElementById('confirm-password').value = '';
-  }
-</script>
 </body>
 </html>
